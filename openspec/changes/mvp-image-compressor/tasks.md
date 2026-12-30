@@ -43,7 +43,7 @@
 - [ ] 6.3 编写 Playwright 下载测试：单张下载文件名与字节大小正确；打包下载 `compressed-images.zip` 仅包含已完成任务、重名文件去重；未完成任务不包含；验证 `pnpm test:e2e` 通过
 - [ ] 6.4 编写 Playwright 方向与元数据测试：EXIF Orientation 6 图片输出画面方向正确（像素尺寸互换且抽样像素符合旋转结果），输出文件不含 EXIF/GPS；验证 `pnpm test:e2e` 通过
 - [ ] 6.5 编写隐私 E2E 测试：监听页面所有网络请求，处理与下载期间无请求发往服务端或携带图片数据，仅加载静态资源；验证 `pnpm test:e2e` 通过
-- [ ] 6.6 更新 `README.md` 为项目实际说明（功能、本地开发命令、测试命令、Vercel 部署方式、隐私说明）；验证文档中的命令在干净环境可执行，且执行 `pnpm lint`、`pnpm type-check`、`pnpm test`、`pnpm build`、`pnpm test:e2e` 全部通过
+- [x] 6.6 更新 `README.md` 为项目实际说明（功能、本地开发命令、测试命令、Vercel 部署方式、隐私说明）；验证文档中的命令在干净环境可执行，且执行 `pnpm lint`、`pnpm type-check`、`pnpm test`、`pnpm build`、`pnpm test:e2e` 全部通过
 
 ## Workflow follow-up
 
