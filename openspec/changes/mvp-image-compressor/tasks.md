@@ -17,10 +17,10 @@
 
 ## 3. 浏览器处理管线与 Worker 池
 
-- [ ] 3.1 实现 `src/core/engine.ts`：`createImageBitmap(..., { imageOrientation: 'from-image' })` 解码 → 按 `sizing` 结果在 OffscreenCanvas 上高质量缩放 → `getImageData` → 按格式动态 `import` 对应 `@jsquash/*/encode`（PNG 额外经 `@jsquash/oxipng` level 2）→ 输出 Blob、尺寸与格式，并在结束后释放 ImageBitmap；验证 `pnpm type-check` 通过，且在 `pnpm dev` 浏览器控制台对 JPEG/PNG/WebP 各处理一次，输出格式、尺寸、体积符合预期
-- [ ] 3.2 实现 `src/core/worker/compressor.worker.ts`：带 `taskId`、`generation`、设置与文件数据的请求/响应消息协议，调用 `engine.ts` 并返回结果或可读错误信息；验证 `pnpm type-check` 通过，且错误输入（损坏文件）返回失败消息而非未捕获异常
-- [ ] 3.3 实现 `src/core/worker/pool.ts`：可注入 Worker 工厂的池（并发 = `clamp(hardwareConcurrency || 1, 1, 4)`）、等待队列、过期 `generation` 结果丢弃、已移除任务的陈旧结果丢弃，并编写 `pool.spec.ts`（使用假 Worker）验证并发不超过池大小、排队顺序、过期与已移除结果被丢弃、任务异常时池继续可用
-- [ ] 3.4 实现浏览器能力检测函数（`createImageBitmap`、`OffscreenCanvas`）及不支持时的界面提示；验证单元测试覆盖支持/不支持两种能力输入，`pnpm test` 通过
+- [x] 3.1 实现 `src/core/engine.ts`：`createImageBitmap(..., { imageOrientation: 'from-image' })` 解码 → 按 `sizing` 结果在 OffscreenCanvas 上高质量缩放 → `getImageData` → 按格式动态 `import` 对应 `@jsquash/*/encode`（PNG 额外经 `@jsquash/oxipng` level 2）→ 输出 Blob、尺寸与格式，并在结束后释放 ImageBitmap；验证 `pnpm type-check` 通过，且在 `pnpm dev` 浏览器控制台对 JPEG/PNG/WebP 各处理一次，输出格式、尺寸、体积符合预期
+- [x] 3.2 实现 `src/core/worker/compressor.worker.ts`：带 `taskId`、`generation`、设置与文件数据的请求/响应消息协议，调用 `engine.ts` 并返回结果或可读错误信息；验证 `pnpm type-check` 通过，且错误输入（损坏文件）返回失败消息而非未捕获异常
+- [x] 3.3 实现 `src/core/worker/pool.ts`：可注入 Worker 工厂的池（并发 = `clamp(hardwareConcurrency || 1, 1, 4)`）、等待队列、过期 `generation` 结果丢弃、已移除任务的陈旧结果丢弃，并编写 `pool.spec.ts`（使用假 Worker）验证并发不超过池大小、排队顺序、过期与已移除结果被丢弃、任务异常时池继续可用
+- [x] 3.4 实现浏览器能力检测函数（`createImageBitmap`、`OffscreenCanvas`）及不支持时的界面提示；验证单元测试覆盖支持/不支持两种能力输入，`pnpm test` 通过
 
 ## 4. 状态管理与界面
 

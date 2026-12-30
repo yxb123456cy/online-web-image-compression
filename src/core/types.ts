@@ -45,3 +45,11 @@ export interface ValidationResult {
   accepted: File[]
   rejected: RejectedFile[]
 }
+
+/** Image processing failure carrying a user-readable Chinese message. */
+export class ImageCompressionError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'ImageCompressionError'
+  }
+}
