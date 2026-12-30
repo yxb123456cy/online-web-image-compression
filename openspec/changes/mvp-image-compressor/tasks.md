@@ -2,11 +2,11 @@
 
 ## 1. 工程与构建配置
 
-- [ ] 1.1 添加运行时依赖（`tailwindcss`、`@tailwindcss/vite`、`@jsquash/jpeg`、`@jsquash/png`、`@jsquash/webp`、`@jsquash/oxipng`、`fflate`）与开发依赖（`vitest`、`@vue/test-utils`、`happy-dom`、`@playwright/test`），验证 `pnpm install` 成功且 `package.json`、`pnpm-lock.yaml` 已更新
-- [ ] 1.2 配置 Tailwind CSS v4 与 Vite：`vite.config.ts` 注册 `@tailwindcss/vite`、添加 `assetsInclude: ['**/*.wasm']` 与 `@jsquash/*` 的 `optimizeDeps.exclude`；`src/assets/main.css` 改为 `@import 'tailwindcss';`；验证 `pnpm build` 通过且一个 Tailwind 工具类在页面中生效
-- [ ] 1.3 添加 Vitest 与 Playwright 配置（`vitest.config.ts`、`playwright.config.ts`，Playwright `webServer` 启动应用）及 `package.json` 脚本 `test`、`test:e2e`；验证 `pnpm test` 可运行（含一个示例纯函数测试）、`pnpm test:e2e -- --list` 能列出用例
-- [ ] 1.4 添加 `vercel.json`（framework `vite`、`buildCommand: pnpm build`、`outputDirectory: dist`、非静态资源路径回退 `/index.html` 的 rewrite、`/assets/*` 的 immutable 缓存头）；验证 JSON 合法、`pnpm build` 产出 `dist/` 且资源带哈希、仓库内无 `api/` 目录
-- [ ] 1.5 在 `CLAUDE.md` 中补充新增的命令（`test`、`test:e2e`）、Tailwind、测试目录与 Vercel 部署说明；验证文档中列出的命令与实际 `package.json` 脚本一致
+- [x] 1.1 添加运行时依赖（`tailwindcss`、`@tailwindcss/vite`、`@jsquash/jpeg`、`@jsquash/png`、`@jsquash/webp`、`@jsquash/oxipng`、`fflate`）与开发依赖（`vitest`、`@vue/test-utils`、`happy-dom`、`@playwright/test`），验证 `pnpm install` 成功且 `package.json`、`pnpm-lock.yaml` 已更新
+- [x] 1.2 配置 Tailwind CSS v4 与 Vite：`vite.config.ts` 注册 `@tailwindcss/vite`、添加 `assetsInclude: ['**/*.wasm']` 与 `@jsquash/*` 的 `optimizeDeps.exclude`；`src/assets/main.css` 改为 `@import 'tailwindcss';`；验证 `pnpm build` 通过且一个 Tailwind 工具类在页面中生效
+- [x] 1.3 添加 Vitest 与 Playwright 配置（`vitest.config.ts`、`playwright.config.ts`，Playwright `webServer` 启动应用）及 `package.json` 脚本 `test`、`test:e2e`；验证 `pnpm test` 可运行（含一个示例纯函数测试）、`pnpm test:e2e -- --list` 能列出用例
+- [x] 1.4 添加 `vercel.json`（framework `vite`、`buildCommand: pnpm build`、`outputDirectory: dist`、非静态资源路径回退 `/index.html` 的 rewrite、`/assets/*` 的 immutable 缓存头）；验证 JSON 合法、`pnpm build` 产出 `dist/` 且资源带哈希、仓库内无 `api/` 目录
+- [x] 1.5 在 `CLAUDE.md` 中补充新增的命令（`test`、`test:e2e`）、Tailwind、测试目录与 Vercel 部署说明；验证文档中列出的命令与实际 `package.json` 脚本一致
 
 ## 2. 核心纯函数与单元测试
 
