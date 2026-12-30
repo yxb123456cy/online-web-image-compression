@@ -10,10 +10,10 @@
 
 ## 2. 核心纯函数与单元测试
 
-- [ ] 2.1 实现 `src/core/types.ts` 与 `src/core/format.ts`（JPEG/PNG/WebP 魔数识别、格式与 MIME/扩展名映射）并编写 `format.spec.ts`；验证 `pnpm test` 通过，覆盖合法魔数、后缀与实际内容不符的文件
-- [ ] 2.2 实现 `src/core/validate.ts`（格式校验 + 50MB 上限，返回接受列表与带原因的拒绝列表）并编写 `validate.spec.ts`；验证测试覆盖恰好 50MB 接受、超出 50MB 拒绝、不支持格式拒绝、混合输入
-- [ ] 2.3 实现 `src/core/sizing.ts`（按最大宽高等比计算目标尺寸、不放大、最小 1px；节省字节数与百分比计算）并编写 `sizing.spec.ts`；验证测试覆盖仅限宽、仅限高、宽高同时限制、不放大、不限制、负节省
-- [ ] 2.4 实现 `src/core/naming.ts`（`{原名去扩展名}-compressed.{jpg|png|webp}` 命名、zip 内重名去重追加 `-1`/`-2`）并编写 `naming.spec.ts`；验证测试覆盖多扩展名文件名、三种输出扩展名映射、重名去重
+- [x] 2.1 实现 `src/core/types.ts` 与 `src/core/format.ts`（JPEG/PNG/WebP 魔数识别、格式与 MIME/扩展名映射）并编写 `format.spec.ts`；验证 `pnpm test` 通过，覆盖合法魔数、后缀与实际内容不符的文件
+- [x] 2.2 实现 `src/core/validate.ts`（格式校验 + 50MB 上限，返回接受列表与带原因的拒绝列表）并编写 `validate.spec.ts`；验证测试覆盖恰好 50MB 接受、超出 50MB 拒绝、不支持格式拒绝、混合输入
+- [x] 2.3 实现 `src/core/sizing.ts`（按最大宽高等比计算目标尺寸、不放大、最小 1px；节省字节数与百分比计算）并编写 `sizing.spec.ts`；验证测试覆盖仅限宽、仅限高、宽高同时限制、不放大、不限制、负节省
+- [x] 2.4 实现 `src/core/naming.ts`（`{原名去扩展名}-compressed.{jpg|png|webp}` 命名、zip 内重名去重追加 `-1`/`-2`）并编写 `naming.spec.ts`；验证测试覆盖多扩展名文件名、三种输出扩展名映射、重名去重
 
 ## 3. 浏览器处理管线与 Worker 池
 

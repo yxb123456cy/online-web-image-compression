@@ -11,5 +11,6 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/unit/**/*.spec.ts', 'src/**/*.spec.ts'],
+    reporter: 'verbose',
   },
 })
