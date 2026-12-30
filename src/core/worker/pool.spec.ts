@@ -74,7 +74,7 @@ function successFor(request: WorkerRequest): WorkerResponse {
   }
 }
 
-function setup(concurrency: number) {
+function setup(concurrency: number, onStart?: (taskId: string, generation: number) => void) {
   const workers: FakeWorker[] = []
   const results: WorkerResponse[] = []
   const pool = new CompressorPool({
@@ -84,6 +84,7 @@ function setup(concurrency: number) {
       workers.push(worker)
       return worker
     },
+    onStart,
     onResult: (response) => results.push(response),
   })
   return { pool, workers, results }
@@ -106,6 +107,21 @@ describe('clampConcurrency', () => {
 })
 
 describe('CompressorPool', () => {
+  it('reports when each task is dispatched to a worker', () => {
+    const started: Array<[string, number]> = []
+    const { pool, workers } = setup(1, (taskId, generation) => started.push([taskId, generation]))
+
+    pool.enqueue(makeTask('t1', 1))
+    pool.enqueue(makeTask('t2', 1))
+    expect(started).toEqual([['t1', 1]])
+
+    workers[0]?.respond(successFor(workers[0].requests[0]!))
+    expect(started).toEqual([
+      ['t1', 1],
+      ['t2', 1],
+    ])
+  })
+
   it('never exceeds the concurrency limit and processes queued tasks in order', () => {
     const { pool, workers, results } = setup(2)
 

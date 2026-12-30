@@ -17,6 +17,8 @@ export interface WorkerLike {
 export interface PoolOptions {
   /** Called for every result whose task and generation are still current. */
   onResult: (response: WorkerResponse) => void
+  /** Called when a task is dispatched to a worker. */
+  onStart?: (taskId: string, generation: number) => void
   /** Worker factory; defaults to a module Worker running compressor.worker.ts. */
   createWorker?: () => WorkerLike
   /** Max simultaneous workers; defaults to clamp(hardwareConcurrency || 1, 1, 4). */
@@ -51,6 +53,7 @@ interface WorkerSlot {
  */
 export class CompressorPool {
   private readonly onResult: (response: WorkerResponse) => void
+  private readonly onStart: ((taskId: string, generation: number) => void) | undefined
   private readonly createWorker: () => WorkerLike
   private readonly maxConcurrency: number
   private readonly slots: WorkerSlot[] = []
@@ -60,6 +63,7 @@ export class CompressorPool {
 
   constructor(options: PoolOptions) {
     this.onResult = options.onResult
+    this.onStart = options.onStart
     this.createWorker = options.createWorker ?? createBrowserWorker
     this.maxConcurrency = clampConcurrency(options.concurrency ?? defaultConcurrency())
   }
@@ -120,6 +124,7 @@ export class CompressorPool {
       const task = this.queue.shift()
       if (!task) return
       slot.busy = { taskId: task.taskId, generation: task.generation }
+      this.onStart?.(task.taskId, task.generation)
       try {
         slot.worker.postMessage(task)
       } catch {

@@ -24,17 +24,17 @@
 
 ## 4. 状态管理与界面
 
-- [ ] 4.1 实现 `src/stores/compressor.ts`：`settings`（默认 `original` / 质量 80 / 无尺寸限制）、`tasks`、`selectedTaskId`、整体进度派生值，动作 `addFiles`（接入 `validate` 并返回拒绝列表）、`removeTask`、`retryTask`、`clearAll`、设置变更后 300ms 防抖的 `reprocessAll`（新 `generation` 重排所有任务），以及原图/结果 object URL 的创建与 `revokeObjectURL` 释放；编写 store 单元测试（模拟 Worker 池）验证接受/拒绝、移除后数据释放、重试、清空、设置变更触发重处理
-- [ ] 4.2 实现 `PrivacyNotice.vue`（首页首屏可见的“本地处理、不上传服务器”声明）与 `DropZone.vue`（点击选择、拖拽、粘贴 Ctrl+V 输入多文件，展示非法文件的拒绝原因）；编写组件测试验证粘贴/选择/拖拽触发 `addFiles`、拒绝原因被渲染
-- [ ] 4.3 实现 `SettingsPanel.vue`（输出格式四选一、质量 1–100 滑块、最大宽/高输入，留空表示不限制并校验正整数）；编写组件测试验证默认值与修改后 store 同步、非法尺寸输入被拒绝
-- [ ] 4.4 实现 `TaskList.vue`、`TaskItem.vue`、`StatsBar.vue`：任务状态展示（等待中/处理中/已完成/失败）、结果摘要（原大小、输出大小、节省百分比、输出尺寸与格式、增大时显示负节省）、整体进度、单张下载与重试/移除/清空操作及其可用性（未完成任务不可下载、无完成任务时打包禁用）；编写组件测试覆盖状态与摘要渲染、操作可用性
-- [ ] 4.5 实现 `CompareViewer.vue`：默认选中第一个完成任务、点击列表切换预览对象、并排对比与滑块对比两种模式（滑块用 `clip-path` 裁剪，图片 `object-fit: contain` 保证不变形）；编写组件测试覆盖模式切换、选中切换、滑块值改变时裁剪样式变化
-- [ ] 4.6 移除模板示例文件（`AboutView.vue`、`HelloWorld.vue`、`TheWelcome.vue`、`WelcomeItem.vue`、`icons/*`、`assets/base.css`、`assets/logo.svg`、`stores/counter.ts`），在 `HomeView.vue` 组装工作区并保留 `/` 单一路由；验证 `pnpm lint`、`pnpm type-check` 通过，`pnpm dev` 中可完成一次上传→压缩→对比的完整流程
+- [x] 4.1 实现 `src/stores/compressor.ts`：`settings`（默认 `original` / 质量 80 / 无尺寸限制）、`tasks`、`selectedTaskId`、整体进度派生值，动作 `addFiles`（接入 `validate` 并返回拒绝列表）、`removeTask`、`retryTask`、`clearAll`、设置变更后 300ms 防抖的 `reprocessAll`（新 `generation` 重排所有任务），以及原图/结果 object URL 的创建与 `revokeObjectURL` 释放；编写 store 单元测试（模拟 Worker 池）验证接受/拒绝、移除后数据释放、重试、清空、设置变更触发重处理
+- [x] 4.2 实现 `PrivacyNotice.vue`（首页首屏可见的“本地处理、不上传服务器”声明）与 `DropZone.vue`（点击选择、拖拽、粘贴 Ctrl+V 输入多文件，展示非法文件的拒绝原因）；编写组件测试验证粘贴/选择/拖拽触发 `addFiles`、拒绝原因被渲染
+- [x] 4.3 实现 `SettingsPanel.vue`（输出格式四选一、质量 1–100 滑块、最大宽/高输入，留空表示不限制并校验正整数）；编写组件测试验证默认值与修改后 store 同步、非法尺寸输入被拒绝
+- [x] 4.4 实现 `TaskList.vue`、`TaskItem.vue`、`StatsBar.vue`：任务状态展示（等待中/处理中/已完成/失败）、结果摘要（原大小、输出大小、节省百分比、输出尺寸与格式、增大时显示负节省）、整体进度、单张下载与重试/移除/清空操作及其可用性（未完成任务不可下载、无完成任务时打包禁用）；编写组件测试覆盖状态与摘要渲染、操作可用性
+- [x] 4.5 实现 `CompareViewer.vue`：默认选中第一个完成任务、点击列表切换预览对象、并排对比与滑块对比两种模式（滑块用 `clip-path` 裁剪，图片 `object-fit: contain` 保证不变形）；编写组件测试覆盖模式切换、选中切换、滑块值改变时裁剪样式变化
+- [x] 4.6 移除模板示例文件（`AboutView.vue`、`HelloWorld.vue`、`TheWelcome.vue`、`WelcomeItem.vue`、`icons/*`、`assets/base.css`、`assets/logo.svg`、`stores/counter.ts`），在 `HomeView.vue` 组装工作区并保留 `/` 单一路由；验证 `pnpm lint`、`pnpm type-check` 通过，`pnpm dev` 中可完成一次上传→压缩→对比的完整流程
 
 ## 5. 下载与打包
 
-- [ ] 5.1 实现 `src/core/zip.ts`：用 `fflate` 异步 `zip` 生成 `compressed-images.zip` 的数据（文件名来自 `naming.dedupeNames`），并编写 `zip.spec.ts` 用 `unzipSync` 断言条目名称、内容与重名去重；验证 `pnpm test` 通过
-- [ ] 5.2 将单张下载（`{原名}-compressed.{ext}`，临时 object URL 用完即释放）与打包下载全部（仅包含已完成任务、本地生成 zip）接入 `TaskItem.vue` / `StatsBar.vue`；编写单元测试（mock 下载触发）验证文件名、未完成任务被排除、无可下载结果时操作禁用；验证 `pnpm test` 通过
+- [x] 5.1 实现 `src/core/zip.ts`：用 `fflate` 异步 `zip` 生成 `compressed-images.zip` 的数据（文件名来自 `naming.dedupeNames`），并编写 `zip.spec.ts` 用 `unzipSync` 断言条目名称、内容与重名去重；验证 `pnpm test` 通过
+- [x] 5.2 将单张下载（`{原名}-compressed.{ext}`，临时 object URL 用完即释放）与打包下载全部（仅包含已完成任务、本地生成 zip）接入 `TaskItem.vue` / `StatsBar.vue`；编写单元测试（mock 下载触发）验证文件名、未完成任务被排除、无可下载结果时操作禁用；验证 `pnpm test` 通过
 
 ## 6. E2E 集成验证与文档
 

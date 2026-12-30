@@ -1,5 +1,5 @@
 import { detectImageFormat } from './format'
-import type { RejectedFile, RejectionReason, ValidationResult } from './types'
+import type { ImageFormat, RejectedFile, RejectionReason, ValidationResult } from './types'
 
 /** Maximum accepted size for a single input file: 50MB (50 * 1024 * 1024 bytes). */
 export const MAX_FILE_SIZE = 50 * 1024 * 1024
@@ -18,10 +18,15 @@ export function rejectionMessage(reason: RejectionReason): string {
   return REJECTION_MESSAGES[reason]
 }
 
+/** Read the first bytes of a blob and detect its image format (`null` if unsupported). */
+export async function detectFileFormat(file: Blob): Promise<ImageFormat | null> {
+  const header = new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer())
+  return detectImageFormat(header)
+}
+
 async function checkFile(file: File): Promise<RejectionReason | null> {
   if (file.size > MAX_FILE_SIZE) return 'too-large'
-  const header = new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer())
-  return detectImageFormat(header) ? null : 'unsupported-format'
+  return (await detectFileFormat(file)) ? null : 'unsupported-format'
 }
 
 /**
